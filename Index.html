@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="JavaSript.js"></script>
+    <title>Gestionnaire de Projets & Checklists</title>
+    </head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>Organisateur de projets</h1>
+                <p style="color: #7f8c8d; font-size: 14px; margin-top: 5px;">Organise tes projets facilement</p>
+            </div>
+
+            <button class="btn btn-primary new-project-btn" onclick="showProjectModal()">
+                ➕ Nouveau Projet
+            </button>
+
+            <input type="text" class="search-box" placeholder="🔍 Rechercher un projet..." oninput="filterProjects(this.value)">
+
+            <ul class="project-list" id="projectList">
+                <!-- Projects will be added here -->
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="project-workspace" id="workspace">
+                <div class="empty-state">
+                    <h3>🤲 Prêt à démarrer ?</h3>
+                    <p>Crée ton premier projet ou sélectionne-en un existant pour commencer à organiser tes idées !</p>
+                    <br>
+                    <button class="btn btn-primary" onclick="showProjectModal()">Créer mon premier projet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nouveau Projet -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <h2 style="margin-bottom: 20px;">🤐 Nouveau Projet</h2>
+            <form onsubmit="createProject(event)">
+                <div class="form-group">
+                    <label>Nom du projet</label>
+                    <input type="text" id="projectName" required placeholder="Ex: Site web personnel">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="projectDescription" rows="3" placeholder="Décris brièvement ton projet..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Priorité</label>
+                    <div class="priority-selector">
+                        <div class="priority-option priority-high" onclick="selectPriority('high', this)">🔥 Haute</div>
+                        <div class="priority-option priority-medium selected" onclick="selectPriority('medium', this)">🌀 Moyenne</div>
+                        <div class="priority-option priority-low" onclick="selectPriority('low', this)">👌 Basse</div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px;">
+                    <button type="button" class="btn btn-secondary" onclick="hideProjectModal()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Créer le projet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
